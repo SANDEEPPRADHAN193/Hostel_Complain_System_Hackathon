@@ -6,15 +6,14 @@ import StudentRegister from "./Student/Register";
 import AdminLogin from "./Admin/Login";
 import AdminRegister from "./Admin/Regesiter";
 import StudentDashboard from "./Student/Dashboard/StudentDashobard";
+import RaiseComplaint from "./Student/Dashboard/RaiseComplaint";
+import MyComplaints from "./Student/Dashboard/MyComplaints";
 
 function App() {
-
   const location = useLocation();
 
   // Jahan Navbar hide karna ho
-  const hideNavbarRoutes = [
-    "/student/dashboard"
-  ];
+  const hideNavbarRoutes = ["/student/dashboard"];
 
   const shouldHideNavbar = hideNavbarRoutes.includes(location.pathname);
 
@@ -32,6 +31,8 @@ function App() {
         <Route path="/admin/register" element={<AdminRegister />} />
 
         <Route path="/student/dashboard" element={<StudentDashboard />} />
+        <Route path="/student/raise-complaint" element={<RaiseComplaint />} />
+        <Route path="/student/my-complaints" element={<MyComplaints />} />
       </Routes>
     </>
   );
