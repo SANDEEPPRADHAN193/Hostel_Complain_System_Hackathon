@@ -8,6 +8,7 @@ import AdminRegister from "./Admin/Regesiter";
 import StudentDashboard from "./Student/Dashboard/StudentDashobard";
 import RaiseComplaint from "./Student/Dashboard/RaiseComplaint";
 import MyComplaints from "./Student/Dashboard/MyComplaints";
+import AdminDashboard from "./Admin/Dahboard/AdminDashboard";
 
 function App() {
   const location = useLocation();
@@ -33,6 +34,7 @@ function App() {
         <Route path="/student/dashboard" element={<StudentDashboard />} />
         <Route path="/student/raise-complaint" element={<RaiseComplaint />} />
         <Route path="/student/my-complaints" element={<MyComplaints />} />
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
       </Routes>
     </>
   );

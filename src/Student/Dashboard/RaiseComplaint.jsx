@@ -38,26 +38,53 @@ const RaiseComplaint = () => {
 //     alert("❌ Something went wrong");
 //   }
 // };
+//before admin
+// const handleSubmit = (e) => {
+//   e.preventDefault()
+
+//   const existing = JSON.parse(localStorage.getItem("complaints")) || []
+
+//   const newComplaint = {
+//     id: "COMP#" + Date.now(),
+//     type: form.type,
+//     room: form.room,
+//     description: form.description,
+//     date: new Date().toLocaleDateString(),
+//     status: "Pending", // backend aane tak hold
+//   }
+
+//   localStorage.setItem(
+//     "complaints",
+//     JSON.stringify([newComplaint, ...existing])
+//   )
+
+//   alert("Complaint Submitted (Demo)")
+//   handleClear()
+// }
+//after admin
 const handleSubmit = (e) => {
   e.preventDefault()
 
-  const existing = JSON.parse(localStorage.getItem("complaints")) || []
+  const existingComplaints =
+    JSON.parse(localStorage.getItem("complaints")) || []
 
   const newComplaint = {
-    id: "COMP#" + Date.now(),
+    id: Date.now(),
+    student: "Rahul Sharma",
     type: form.type,
     room: form.room,
     description: form.description,
-    date: new Date().toLocaleDateString(),
-    status: "Pending", // backend aane tak hold
+    status: "Pending",
+    priority: "Low",
+    date: new Date().toLocaleString(),
   }
 
   localStorage.setItem(
     "complaints",
-    JSON.stringify([newComplaint, ...existing])
+    JSON.stringify([...existingComplaints, newComplaint])
   )
 
-  alert("Complaint Submitted (Demo)")
+  alert("Complaint Submitted Successfully")
   handleClear()
 }
 
